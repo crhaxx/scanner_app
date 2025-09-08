@@ -28,7 +28,7 @@
     </queries>
     
     <application
-        android:label="Scanner App"
+        android:label="Ean Checker"
         android:name="${applicationName}"
         android:icon="@mipmap/qrapp"
         android:usesCleartextTraffic="true">

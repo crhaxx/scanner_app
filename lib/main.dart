@@ -79,22 +79,34 @@ class _BarcodeScannerPageState extends State<BarcodeScannerPage> {
             content: Text("První kód: $firstCode\nDruhý kód: $secondCode"),
             actions: [
               TextButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  resetOrTryAgain();
+                },
                 child: const Text("OK"),
               ),
             ],
           ),
         );
-        // Reset po 2 vteřinách, aby se dalo pokračovat
-        Future.delayed(const Duration(seconds: 2), () {
-          setState(() {
-            firstCode = null;
-            secondCode = null;
-            result = "Naskenuj první kód";
-          });
-        });
       }
     });
+  }
+
+  void resetOrTryAgain() {
+    if (firstCode == secondCode) {
+      // Reset po 2 vteřinách, aby se dalo pokračovat
+      Future.delayed(const Duration(seconds: 2), () {
+        setState(() {
+          firstCode = null;
+          secondCode = null;
+          result = "Naskenuj první kód";
+        });
+      });
+    } else {
+      // Ponech první kód, aby uživatel mohl zkusit znovu druhý
+      secondCode = null;
+      result = "Naskenuj druhý kód znovu";
+    }
   }
 
   void findProduct() async {
